@@ -1,0 +1,45 @@
+@staticmethod
+    def attach_gps_metadata(img_df: pd.DataFrame, gps_df: pd.DataFrame) -> pd.DataFrame:
+        """Asof-merge gps_raw quality metadata onto img_log rows.
+
+        Standardizes gps_raw.gps_time to a UTC timestamp (handling both
+        ms-of-day and ms-since-epoch formats and disambiguating UTC-day
+        rollovers via the host receive timestamp), then aligns each image
+        to the nearest gps_raw fix within a 200 ms tolerance. Only
+        precision, correction_age and solution_type are pulled across;
+        timestamps and locations stay sourced from img_log directly so
+        the lenient match cannot perturb them.
+        """
+        empty_meta = {
+            "precision": np.nan,
+            "correction_age": np.nan,
+            "solution_type": None,
+        }
+        if gps_df.empty:
+            for col, val in empty_meta.items():
+                img_df[col] = val
+            return img_df
+
+        gps_df = gps_df.copy()
+        gps_df["gps_fix_ms"] = standardize_gps_time(
+            gps_df["recv_ts"], gps_df["gps_time"]
+        )
+        gps_df = (
+            gps_df.dropna(subset=["gps_fix_ms"])
+            .astype({"gps_fix_ms": "int64"})
+            .sort_values("gps_fix_ms")
+            .drop_duplicates(subset=["gps_fix_ms"], keep="first")
+            .reset_index(drop=True)
+        )
+
+        img_df = img_df.sort_values("gps_time").reset_index(drop=True)
+        merged = pd.merge_asof(
+            img_df,
+            gps_df[["gps_fix_ms", "precision", "correction_age", "solution_type"]],
+            left_on="gps_time",
+            right_on="gps_fix_ms",
+            direction="nearest",
+            tolerance=200,
+        )
+        merged = merged.drop(columns=["gps_fix_ms"])
+        return merged

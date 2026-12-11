@@ -1,0 +1,1839 @@
+
+/* ========================================
+   1. GENERAL PAGE SETTINGS
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2937;
+}
+
+#root {
+  max-width: none;
+  text-align: left;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+
+/* ========================================
+   2. MAIN APPLICATION CONTAINER
+======================================== */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   3. TOP HEADER SECTION
+======================================== */
+
+.app-header {
+  background-color: #ffffff;
+  padding: 18px 24px;
+  border-bottom: 1px solid #d1d5db;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  color: #1f2937;
+}
+
+
+/* ========================================
+   4. FARM DROPDOWN
+======================================== */
+
+.farm-selector {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.farm-selector label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.farm-selector select {
+  width: 280px;
+  max-width: 100%;
+  padding: 5px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: white;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+
+/* ========================================
+   5. FETCH SCANS BUTTON
+======================================== */
+
+.fetch-button {
+  padding: 10px 22px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fetch-button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.fetch-button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   6. MAIN CONTENT LAYOUT
+======================================== */
+
+.main-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   7. LEFT SCAN SIDEBAR
+======================================== */
+
+.scan-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border-right: 1px solid #d1d5db;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.scan-sidebar h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.scan-sidebar p {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   8. SELECT ALL / UNSELECT ALL BUTTONS
+======================================== */
+
+.scan-actions {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.scan-actions button {
+  flex: 1;
+  padding: 8px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background-color: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.scan-actions button:hover {
+  background-color: #e2e8f0;
+}
+
+
+/* ========================================
+   9. AVAILABLE SCANS LIST
+======================================== */
+
+.scan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.scan-item:hover {
+  background-color: #eff6ff;
+}
+
+
+/* ========================================
+   10. SCAN CHECKBOX
+======================================== */
+
+.scan-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+
+/* ========================================
+   11. SCAN COLOUR INDICATOR
+======================================== */
+
+.scan-color {
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   12. SCAN DETAILS
+======================================== */
+
+.scan-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.scan-details strong {
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.scan-details small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+
+/* ========================================
+   13. RIGHT MAP SECTION
+======================================== */
+
+.map-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background-color: #f4f6f8;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   14. MAP HEADER
+======================================== */
+
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  background-color: white;
+  border-bottom: 1px solid #d1d5db;
+  flex-shrink: 0;
+}
+
+.map-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.map-header span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+
+/* ========================================
+   15. ACTUAL MAP CONTAINER
+======================================== */
+
+.farm-map-container {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   16. MAP PLACEHOLDER
+======================================== */
+
+.map-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 24px;
+  color: #64748b;
+  font-size: 15px;
+  text-align: center;
+  background-color: #f1f5f9;
+}
+
+
+/* ========================================
+   17. MAP NOTIFICATION
+======================================== */
+
+.map-notice {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  max-width: calc(100% - 80px);
+  padding: 12px 16px;
+  background-color: white;
+  color: #334155;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+
+/* ========================================
+   18. ERROR MESSAGES
+======================================== */
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  padding: 10px;
+}
+
+
+/* ========================================
+   19. SMALL SCREEN LAYOUT
+======================================== */
+
+@media (max-width: 700px) {
+
+  .app-container {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .main-content {
+    flex-direction: column;
+    flex: none;
+    overflow: visible;
+  }
+
+  .scan-sidebar {
+    width: 100%;
+    max-height: 280px;
+    border-right: none;
+    border-bottom: 1px solid #d1d5db;
+  }
+
+  .map-section {
+    flex: none;
+    height: 65vh;
+    min-height: 400px;
+  }
+
+  .app-header {
+    padding: 14px;
+  }
+
+}
+
+
+/* ========================================
+   20. AVAILABLE SCANS DROPDOWN
+======================================== */
+
+.scan-dropdown {
+  position: relative;
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* Dropdown button */
+
+.scan-dropdown-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 180px;
+  max-width: 100%;
+  padding: 7px 10px;
+  background-color: white;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.scan-dropdown-button:hover {
+  background-color: #f1f5f9;
+}
+
+
+/* Dropdown content */
+
+.scan-dropdown-content {
+  margin-top: 6px;
+  padding: 8px;
+  background-color: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+
+/* Select All checkbox */
+
+.select-all-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.select-all-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+
+/* Individual scans inside dropdown */
+
+.scan-dropdown-content .scan-item {
+  padding: 10px 6px;
+}
+
+.scan-dropdown-content .scan-list {
+  gap: 6px;
+}
+
+
+
+
+/* =================================
+   SIDEBAR NAVIGATION MENU
+================================= */
+
+.scan-sidebar {
+  background-color: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  padding: 16px 12px;
+}
+
+
+/* MENU heading */
+
+.sidebar-menu-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  padding: 8px 12px 16px;
+}
+
+
+/* Main menu list */
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+
+/* Individual menu item */
+
+.sidebar-menu-item {
+  margin-bottom: 10px;
+  border: none;
+  background: transparent;
+}
+
+
+/* Menu navigation button */
+
+.sidebar-menu-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 12px;
+
+  background-color: transparent;
+  color: #475569;
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+
+/* Hover effect */
+
+.sidebar-menu-button:hover {
+  background-color: #e2e8f0;
+}
+
+
+/* Active menu item */
+
+.sidebar-menu-button.active {
+  background-color: #dbeafe;
+  color: #2563eb;
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+.sidebar-menu-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+
+/* Menu icon */
+
+.sidebar-menu-icon {
+  flex-shrink: 0;
+}
+
+
+/* Menu label */
+
+.sidebar-menu-label {
+  flex: 1;
+}
+
+
+/* Expand and collapse arrow */
+
+.sidebar-menu-arrow {
+  font-size: 19px;
+  line-height: 1;
+}
+
+
+/* Expandable content */
+
+.sidebar-menu-content {
+  margin-top: 8px;
+  margin-left: 12px;
+  padding: 10px 0 10px 12px;
+
+  border-left: 2px solid #e2e8f0;
+  background-color: transparent;
+}
+
+
+/* Informational messages */
+
+.sidebar-menu-content p {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+
+/* Selected scans count */
+
+.scan-selection-count {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+
+/* Select All checkbox */
+
+.sidebar-menu-content .select-all-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 4px 12px;
+  margin-bottom: 8px;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  font-size: 13px;
+  cursor: pointer;
+}
+
+
+/* Scrollable scan list */
+
+.sidebar-menu-content .scan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+
+/* Individual scan row */
+
+.sidebar-menu-content .scan-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 4px;
+
+  border: none;
+  border-radius: 5px;
+  background-color: transparent;
+
+  cursor: pointer;
+}
+
+
+/* Scan row hover */
+
+.sidebar-menu-content .scan-item:hover {
+  background-color: #e2e8f0;
+}
+
+
+/* Scan colour indicator */
+
+.sidebar-menu-content .scan-color {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+/* Scan details */
+
+.sidebar-menu-content .scan-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sidebar-menu-content .scan-details small {
+  font-size: 11px;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+
+/* Checkbox colour */
+
+.sidebar-menu-content input[type="checkbox"] {
+  accent-color: #2563eb;
+  flex-shrink: 0;
+}
+
+
+
+/* Scan selection header */
+
+.scan-selection-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.scan-selection-header .scan-selection-count {
+  margin: 0;
+}
+
+
+/* Select All / Unselect All icon */
+
+.select-all-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+
+  color: #2563eb;
+  background-color: transparent;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.select-all-icon:hover {
+  background-color: #dbeafe;
+  border-color: #2563eb;
+}
+
+.select-all-icon:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+
+#available-scans-panel {
+  position: relative;
+}
+
+.scan-selection-header {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  z-index: 1;
+}
+
+.sidebar-menu-content .scan-item:first-child {
+  padding-right: 42px;
+}
+
+
+/* ========================================
+   21. GPS QUALITY MENU
+======================================== */
+
+.gps-quality-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+
+/* Individual GPS Quality option */
+
+.gps-quality-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 6px;
+
+  font-size: 13px;
+  font-weight: 400;
+  color: #475569;
+
+  border-radius: 5px;
+  cursor: pointer;
+
+  transition: background-color 0.2s;
+}
+
+
+/* Hover effect */
+
+.gps-quality-option:hover {
+  background-color: #e2e8f0;
+}
+
+
+/* GPS Quality radio buttons */
+
+.gps-quality-option input[type="radio"] {
+  width: 15px;
+  height: 15px;
+
+  margin: 0;
+
+  accent-color: #2563eb;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+
+/* Selected option */
+
+.gps-quality-option:has(input:checked) {
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+
+/* ========================================
+   22. GPS QUALITY GRADIENT LEGEND
+======================================== */
+
+.gps-quality-legend {
+  position: absolute;
+
+  bottom: 35px;
+  left: 15px;
+
+  z-index: 20;
+
+  width: 230px;
+  max-width: calc(100% - 30px);
+
+  padding: 14px;
+
+  background-color: rgba(255, 255, 255, 0.97);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+
+  color: #334155;
+  pointer-events: none;
+}
+
+
+/* Legend heading */
+
+.gps-quality-legend h4 {
+  margin: 0 0 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+
+/* Gradient colour bar */
+
+.gps-gradient-bar {
+  width: 100%;
+  height: 12px;
+
+  border-radius: 4px;
+
+  background: linear-gradient(
+    to right,
+    #16a34a,
+    #eab308,
+    #dc2626
+  );
+}
+
+
+/* Minimum and maximum values */
+
+.gps-gradient-values {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 7px;
+
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+
+/* Low and high value labels */
+
+.gps-gradient-labels {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 4px;
+
+  font-size: 10px;
+  color: #64748b;
+}
+
+
+/* Missing metadata indicator */
+
+.gps-legend-missing {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 12px;
+
+  font-size: 11px;
+  color: #64748b;
+}
+
+
+/* Grey colour indicator */
+
+.gps-missing-dot {
+  width: 9px;
+  height: 9px;
+
+  background-color: #9ca3af;
+
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+/* Valid and missing GPS record counts */
+
+.gps-quality-counts {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  margin-top: 10px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+
+.gps-quality-counts small {
+  font-size: 10px;
+  color: #64748b;
+}
+
+
+/* No quality data message */
+
+.gps-quality-legend p {
+  margin: 8px 0;
+
+  font-size: 12px;
+  color: #64748b;
+}
+
+
+/* ========================================
+   23. GPS QUALITY RESPONSIVE STYLING
+======================================== */
+
+@media (max-width: 700px) {
+
+  .gps-quality-legend {
+    width: 190px;
+    bottom: 35px;
+    left: 10px;
+    padding: 10px;
+  }
+
+  .gps-quality-legend h4 {
+    font-size: 12px;
+  }
+
+  .gps-gradient-values {
+    font-size: 11px;
+  }
+
+}
+
+
+
+/* Custom map navigation controls */
+
+.custom-map-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 30;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+
+  overflow: hidden;
+
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+}
+
+.custom-map-controls button {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  background-color: #ffffff;
+  color: #333333;
+
+  border: none;
+  border-bottom: 1px solid #dddddd;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.custom-map-controls button:last-child {
+  border-bottom: none;
+  font-size: 14px;
+}
+
+.custom-map-controls button:hover {
+  background-color: #f1f5f9;
+}
+
+
+
+/* ========================================
+   24. FULL SCREEN DASHBOARD
+======================================== */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  display: block;
+}
+
+.app-container {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-content {
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.map-section {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.farm-map-container {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+/* ========================================
+   25. COMPACT HEADER AND FARM SELECTOR
+======================================== */
+
+.app-header {
+  padding: 10px 18px;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.farm-selector {
+  gap: 10px;
+}
+
+.farm-selector label {
+  font-size: 13px;
+}
+
+.farm-selector select {
+  width: 200px;
+  height: 32px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.fetch-button {
+  height: 32px;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+
+.map-header {
+  padding: 10px 15px;
+}
+
+.map-header h3 {
+  font-size: 15px;
+}
+
+.map-header span {
+  font-size: 12px;
+}
+
+/* Full-screen dashboard */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.scan-sidebar {
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.map-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.farm-map-container {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+/* Smaller farm dropdown */
+
+.farm-selector select {
+  width: 150px !important;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+/* Compact and solid farm dropdown */
+
+.farm-selector select {
+  width: 130px !important;
+  min-width: 0 !important;
+  height: 32px;
+
+  padding: 4px 10px;
+
+  background-color: #e2e8f0;
+  color: #1e293b;
+
+  border: 1px solid #f1f3f7;
+  border-radius: 5px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* Dropdown hover effect */
+
+.farm-selector select:hover {
+  background-color: #cbd5e1;
+  border-color: #f1f3f5;
+}
+
+/* Dropdown focus effect */
+
+.farm-selector select:focus {
+  outline: 2px solid #fdfeff;
+  outline-offset: 1px;
+}
+
+/* Collapsible GPS Quality Legend */
+
+.gps-quality-legend {
+  padding: 10px 12px;
+  pointer-events: auto;
+}
+
+.gps-legend-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  text-align: left;
+}
+
+.gps-legend-toggle:hover {
+  color: #edeff1;
+}
+
+.gps-legend-toggle svg {
+  flex-shrink: 0;
+}
+
+#gps-legend-content {
+  margin-top: 12px;
+}
+
+#gps-legend-content[hidden] {
+  display: none;
+}
+
+/* White farm dropdown */
+
+.farm-selector select {
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+/* White dropdown options */
+
+.farm-selector select option {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+/* Keep the background white on hover */
+
+.farm-selector select:hover {
+  background-color: #ffffff;
+  border-color: #94a3b8;
+}
+
+/* Keep the background white on focus */
+
+.farm-selector select:focus {
+  background-color: #ffffff;
+}
+
+
+/* ========================================
+   VINEYARD BACKGROUND IMAGE
+======================================== */
+
+.map-placeholder {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.65),
+      rgba(255, 255, 255, 0.65)
+    ),
+    url("/vineyard.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ========================================
+   SOLID AND COMPACT SIDEBAR
+======================================== */
+
+.scan-sidebar {
+  width: 280px;
+  flex: 0 0 280px;
+  padding: 12px 10px;
+  background-color: #f8fafc;
+}
+
+
+/* MENU heading */
+
+.sidebar-menu-title {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 8px 10px;
+}
+
+
+/* Menu section spacing */
+
+.sidebar-menu-item {
+  margin-bottom: 8px;
+}
+
+
+/* Main menu buttons */
+
+.sidebar-menu-button {
+  min-height: 38px;
+  padding: 9px 10px;
+  gap: 8px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  border-radius: 5px;
+}
+
+.sidebar-menu-button.active {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+
+/* Menu icons */
+
+.sidebar-menu-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-menu-arrow {
+  font-size: 16px;
+}
+
+
+/* Menu content */
+
+.sidebar-menu-content {
+  margin-top: 5px;
+  margin-left: 6px;
+  padding: 4px 0 4px 8px;
+}
+
+
+/* Scan list */
+
+.sidebar-menu-content .scan-list {
+  gap: 4px;
+}
+
+
+/* Individual scan items */
+
+.sidebar-menu-content .scan-item {
+  padding: 8px 6px;
+  gap: 8px;
+
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+}
+
+.sidebar-menu-content .scan-item:hover {
+  background-color: #eff6ff;
+}
+
+
+/* Scan details */
+
+.sidebar-menu-content .scan-details {
+  gap: 3px;
+}
+
+.sidebar-menu-content .scan-details small {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.sidebar-menu-content .scan-details small:first-child {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+
+/* Checkboxes */
+
+.sidebar-menu-content input[type="checkbox"] {
+  width: 1px;
+  height: 5px;
+  margin: 0;
+}
+
+
+/* Scan colour dots */
+
+.sidebar-menu-content .scan-color {
+  width: 5px;
+  height: 5px;
+}
+
+
+/* Select All button */
+
+.select-all-icon {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  background-color: #ffffff;
+  border-radius: 5px;
+}
+
+.sidebar-menu-content .scan-item:first-child {
+  padding-right: 36px;
+}
+
+
+/* GPS Quality options */
+
+.gps-quality-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gps-quality-option {
+  display: flex;
+  align-items: center;
+
+  padding: 8px 10px;
+  gap: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+}
+
+
+/* Radio buttons */
+
+.gps-quality-option input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+
+/* Selected GPS Quality option */
+
+.gps-quality-option:has(input:checked) {
+  background-color: #dbeafe;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+
+/* Compact square-style scan cards */
+
+.sidebar-menu-content .scan-item {
+  width: 100px;
+  min-height: 3cqh;
+padding: 6px 8px;
+gap: 6px;
+
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+
+  align-items: flex-start;
+}
+
+.sidebar-menu-content .scan-details {
+  flex: 1;
+  gap: 5px;
+}
+
+.sidebar-menu-content .scan-details small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sidebar-menu-content .scan-item:first-child {
+  padding-right: 10px;
+}
+
+.sidebar-menu-content .scan-list {
+  gap: 6px;
+}
+
+.sidebar-menu-content input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}
+
+/* ========================================
+   DRAGGABLE SIDEBAR RESIZER
+======================================== */
+
+.main-content {
+  display: flex;
+  gap: 0;
+  min-width: 0;
+}
+
+.scan-sidebar {
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-resizer {
+  width: 8px;
+  flex: 0 0 8px;
+
+  background-color: #e2e8f0;
+  cursor: col-resize;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  user-select: none;
+  touch-action: none;
+
+  z-index: 10;
+}
+
+.sidebar-resizer:hover,
+.sidebar-resizer:active {
+  background-color: #93c5fd;
+}
+
+.resize-grip {
+  color: #64748b;
+  font-size: 20px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.map-section {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Responsive sidebar scan cards */
+
+.sidebar-menu-content .scan-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  height: auto;
+
+  box-sizing: border-box;
+
+  padding: 6px 8px;
+  align-items: center;
+}
+
+.sidebar-menu-content .scan-list {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sidebar-menu-content .scan-details {
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.sidebar-menu-content .scan-item:first-child {
+  padding-right: 36px;
+}
+
+.scan-sidebar {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   SEPARATE SCAN SELECTION ACTION ROW
+======================================== */
+
+.scan-selection-header {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 6px;
+  padding: 4px 0;
+  margin: 0 0 6px;
+
+  border: none;
+}
+
+/* Total available scans */
+
+.scan-count {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* Select All / Unselect All button */
+
+.select-all-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  height: 26px;
+  gap: 4px;
+  padding: 4px 6px;
+
+  background-color: transparent;
+  border: none;
+
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.select-all-icon:hover {
+  background-color: #dbeafe;
+}
+
+.select-all-icon svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Remove unnecessary space from first scan box */
+
+.sidebar-menu-content .scan-item:first-child {
+  padding-right: 8px;
+}
+
+/* Align Select All button to the right */
+
+.scan-selection-header {
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  padding: 2px 0;
+  margin-bottom: 5px;
+}
+
+.select-all-icon {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Select All icon inside Available Scans bar */
+
+.scan-menu-heading {
+  position: relative;
+  width: 100%;
+}
+
+.scan-menu-heading .sidebar-menu-button {
+  padding-right: 62px;
+}
+
+.scan-menu-heading .sidebar-menu-arrow {
+  position: absolute;
+  right: 12px;
+}
+
+.scan-menu-heading .scan-selection-header {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  transform: translateY(-50%);
+
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+
+  z-index: 2;
+}
+
+.scan-menu-heading .select-all-icon {
+  width: 25px;
+  height: 25px;
+  padding: 3px;
+  margin: 0;
+
+  background-color: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+
+  cursor: pointer;
+}
+
+.scan-menu-heading .select-all-icon:hover {
+  background-color: #bfdbfe;
+}
+
+/* Swap Select All button and dropdown arrow */
+
+.scan-menu-heading .sidebar-menu-arrow {
+  right: 44px;
+}
+
+.scan-menu-heading .scan-selection-header {
+  right: 8px;
+}
+
+.scan-menu-heading .sidebar-menu-button {
+  padding-right: 70px;
+}
+
+/* ========================================
+   STREET / SATELLITE MAP SWITCH
+======================================== */
+
+.farm-map-container {
+  position: relative;
+}
+
+.map-style-switch {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+
+  display: flex;
+  align-items: center;
+
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+  z-index: 10;
+}
+
+.map-style-switch button {
+  padding: 8px 14px;
+
+  background-color: #ffffff;
+  color: #334155;
+
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.map-style-switch button + button {
+  border-left: 1px solid #cbd5e1;
+}
+
+.map-style-switch button:hover {
+  background-color: #eff6ff;
+}
+
+.map-style-switch button.active {
+  background-color: #2563eb;
+  color: #ffffff;
+}

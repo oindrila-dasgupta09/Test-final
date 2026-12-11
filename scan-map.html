@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farm Scan Map</title>
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <h1>Farm Scan Map</h1>
+
+  <label for="farm-select">Select a farm</label>
+  <select id="farm-select" disabled>
+    <option value="">Choose a farm</option>
+  </select>
+
+  <p id="status" role="status">Loading farms…</p>
+  <div id="map" style="height: 65vh"></div>
+  <ul id="legend" aria-label="Show or hide scans by date"></ul>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const farmSelect = document.getElementById("farm-select");
+    const status = document.getElementById("status");
+    const legend = document.getElementById("legend");
+
+    const map = L.map("map").setView([0, 0], 2);
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    const routes = L.featureGroup().addTo(map);
+    const colours = [
+      "#bf2525", "#1765b5", "#237a3b",
+      "#7a3faf", "#a95200", "#007c80"
+    ];
+
+    async function loadFarms() {
+      try {
+        const response = await fetch("/api/farms");
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const { farms } = await response.json();
+
+        for (const farmId of farms) {
+          farmSelect.add(new Option(farmId, farmId));
+        }
+
+        farmSelect.disabled = farms.length === 0;
+        status.textContent = farms.length
+          ? "Choose a farm to see its scan routes."
+          : "No farms with GPS data were found.";
+      } catch (error) {
+        status.textContent = `Could not load farms. ${error.message}`;
+      }
+    }
+
+    async function loadScanRoutes() {
+      const farmId = farmSelect.value;
+
+      routes.clearLayers();
+      legend.replaceChildren();
+
+      if (!farmId) {
+        map.setView([0, 0], 2);
+        status.textContent = "Choose a farm to see its scan routes.";
+        return;
+      }
+
+      farmSelect.disabled = true;
+      status.textContent = `Loading scans for ${farmId}…`;
+
+      function updateVisibleCount() {
+        const visibleCount = routes.getLayers().length;
+        const totalCount = legend.children.length;
+        status.textContent =
+          `${visibleCount} of ${totalCount} scans displayed for ${farmId}.`;
+      }
+
+      try {
+        const response = await fetch(
+          `/api/farms/${encodeURIComponent(farmId)}/scan-paths`
+        );
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const { scans } = await response.json();
+
+        scans.forEach((scan, index) => {
+          const colour = colours[index] ??
+            `hsl(${(index * 137.508) % 360}, 70%, 40%)`;
+
+          const coordinates = scan.points.map(point => [
+            point.latitude,
+            point.longitude
+          ]);
+
+          if (coordinates.length === 0) return;
+
+          const route = coordinates.length === 1
+            ? L.circleMarker(coordinates[0], { color: colour })
+            : L.polyline(coordinates, { color: colour, weight: 3 });
+
+          routes.addLayer(route);
+
+          const item = document.createElement("li");
+          const label = document.createElement("label");
+          const checkbox = document.createElement("input");
+
+          checkbox.type = "checkbox";
+          checkbox.checked = true;
+          label.style.color = colour;
+          label.append(checkbox, ` ${scan.scanId}`);
+          item.appendChild(label);
+          legend.appendChild(item);
+
+          checkbox.addEventListener("change", () => {
+            if (checkbox.checked) {
+              routes.addLayer(route);
+            } else {
+              routes.removeLayer(route);
+            }
+
+            updateVisibleCount();
+          });
+        });
+
+        if (routes.getLayers().length === 0) {
+          status.textContent = `No GPS points found for ${farmId}.`;
+          return;
+        }
+
+        map.fitBounds(routes.getBounds(), {
+          padding: [20, 20],
+          maxZoom: 18
+        });
+        updateVisibleCount();
+      } catch (error) {
+        status.textContent =
+          `Could not load scans for ${farmId}. ${error.message}`;
+      } finally {
+        farmSelect.disabled = false;
+      }
+    }
+
+    farmSelect.addEventListener("change", loadScanRoutes);
+    loadFarms();
+  </script>
+</body>
+</html>

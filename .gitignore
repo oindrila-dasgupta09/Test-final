@@ -1,0 +1,25 @@
+node_modules/
+bucket_key.json
+
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+*.env
+
+# Google Cloud credentials
+bucket_key.json
+
+# Build files
+dist/
+build/
+
+# Log files
+*.log
+
+# Temporary files
+.DS_Store
+Thumbs.db
